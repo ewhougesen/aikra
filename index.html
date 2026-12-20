@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIKRA — Multiple AI models. One platform.</title>
+<meta name="description" content="AIKRA is a multi-model AI chat project. Discover the private local prototype, planned cloud access and the AIKRA token on Solana.">
+<link rel="icon" href="./brand/favicon.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./site.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./"><img src="./brand/mark.svg" alt="" width="34">AIKRA</a>
+<nav id="links"><a href="#models">Models</a><a href="#how">How it works</a><a href="#credits">Pricing</a><a href="#token">Token</a><a href="#faq">FAQ</a><a href="#updates">Updates</a></nav>
+<a class="btn small" href="#updates">Follow updates</a><button id="menu" class="icon" aria-label="Toggle menu" aria-controls="links" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap heroInner">
+<div class="intro">
+<div class="kicker"><i></i> Local prototype · In development</div>
+<h1>Multiple AI models.<br><em>One platform.</em></h1>
+<p>AIKRA brings multiple AI models into one conversation. The local prototype is working. Public cloud access and token payments are in development.</p>
+<div class="actions"><a class="btn" href="#models">Explore AIKRA</a>
+<button class="filmBtn" data-time="0" aria-label="Watch film 0:36 · AIKRA Crescendo" aria-haspopup="dialog"><span class="play" aria-hidden="true">▶</span>Watch film <small>0:36</small></button></div>
+</div>
+<div class="scene" aria-hidden="true"><div class="orbit"><b></b></div><div class="orbit second"></div><img class="coin" fetchpriority="high" src="./brand/coin.jpg" alt=""><div class="flare"></div></div>
+</div></section>
+<div class="wrap">
+<section id="models" class="section">
+<div class="spread"><h2>Choose your <em>AI.</em></h2><span id="health" class="status" role="status">Private local prototype</span></div>
+<div class="grid">
+<article class="model teal"><span class="kicker">01 &nbsp; / &nbsp; Quick</span><h3>Qwen 3 <span>0.6B</span></h3><p>Short answers, outlines and quick rewrites.</p><span class="go" data-local="quick">Quick · Local prototype</span><span class="planet"></span></article>
+<article class="model blue"><span class="kicker">02 &nbsp; / &nbsp; Focus</span><h3>Qwen 3 <span>1.7B</span></h3><p>Longer drafts, explanations and code ideas.</p><span class="go" data-local="focus">Focus · Local prototype</span><span class="planet"></span></article>
+</div>
+<div class="remote"><div><strong>Cloud models</strong><p>Planned access with AIKRA · Currently unavailable</p></div>
+<span class="plannedModel">ChatGPT</span><span class="plannedModel">Claude</span><span class="plannedModel">Gemini</span></div>
+</section>
+<section class="section" id="how">
+<div class="kicker">How it works</div><h2>One chat. <em>Two perspectives.</em></h2>
+<div class="grid three steps">
+<article><small>01</small><h3>Start with Quick</h3><p>Quick is designed for outlines, rewrites and short explanations. It currently runs in the private local prototype.</p></article>
+<article><small>02</small><h3>Switch to Focus</h3><p>Focus is designed for longer drafts and explanations. The prototype can use the latest messages in the same conversation.</p></article>
+<article><small>03</small><h3>Review your usage</h3><p>The prototype tracks which model answered, when it ran and how much text it processed.</p></article>
+</div></section>
+<section class="section" id="crescendo" aria-labelledby="filmTitle">
+<div class="filmHeading">
+ <div>
+  <div class="kicker">Concept film &nbsp; / &nbsp; 0:36</div>
+  <h2 id="filmTitle">AIKRA <em>Crescendo</em></h2>
+  <p>What if you could pay for ChatGPT, Claude and Gemini with one token?</p>
+ </div>
+ <button class="btn" data-time="0" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Play full film</button>
+</div>
+<div class="grid three chapters" role="group" aria-label="Jump to a scene in Crescendo">
+<button data-time="14" aria-haspopup="dialog"><picture><img loading="lazy" src="./brand/orbit.jpg" width="1080" height="1350" alt=""></picture><span>Music in orbit <small>0:14</small></span></button>
+<button data-time="20" aria-haspopup="dialog"><picture><img loading="lazy" src="./brand/racing.jpg" width="1080" height="1350" alt=""></picture><span>Race past Saturn <small>0:20</small></span></button>
+<button data-time="25" aria-haspopup="dialog"><picture><img loading="lazy" src="./brand/moon.jpg" width="1080" height="1350" alt=""></picture><span>Lunar portrait <small>0:25</small></span></button>
+</div>
+<p class="filmNote">Concept film. Cloud access and payments are in development. The price shown is an example.</p>
+</section>
+<section class="section grid" id="credits" aria-labelledby="pricingTitle">
+<div>
+ <div class="kicker">Cloud pricing &nbsp; / &nbsp; Planned</div>
+ <h2 id="pricingTitle">Pay in <em>AIKRA.</em></h2>
+ <p>The planned funding flow would use existing AI credits first. When additional funds are needed, the user would review the exact AIKRA-to-USDC conversion before approving it.</p>
+ <p><strong>95% of the USDC backs AI credits.</strong> The platform takes 5% once on the new conversion. Using existing credits costs no extra conversion fee.</p>
+ <p class="availability">Public access and payments are closed. The calculator illustrates the proposed funding split using amounts you enter.</p>
+ 
+</div>
+<div class="box planner">
+ <h3>Cost calculator</h3>
+ <div class="calcMode" role="group" aria-label="Calculation type">
+  <button type="button" aria-pressed="true" id="byRequest">Per request</button>
+  <button type="button" aria-pressed="false" id="byConversion">Per conversion</button>
+ </div>
+ <div id="requestFields" class="requestFields">
+  <div><label for="limit">Max API cost</label><div class="money"><input id="limit" type="text" inputmode="decimal" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Maximum API cost in USDC" value="0.095"><span>USDC</span></div></div>
+  <div><label for="available">Available AI credits</label><div class="money"><input id="available" type="text" inputmode="decimal" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Available AI credits in USDC" value="0.00"><span>USDC</span></div></div>
+ </div>
+ <div id="conversionFields" hidden>
+  <label for="amount">USDC received after swap costs</label>
+  <div class="money"><input id="amount" type="text" inputmode="decimal" maxlength="16" autocomplete="off" spellcheck="false" value="10.00"><span>USDC</span></div>
+ </div>
+ <output id="estimate" for="amount limit available" aria-live="polite">
+  <span class="spread total" id="totalRow"><span id="fundLabel">Required swap output</span><b id="swapTotal"></b></span>
+  <span class="fundBar" aria-hidden="true"></span>
+  <span class="spread credit"><span>New AI credits <small>95%</small></span><b id="apiShare"></b></span>
+  <span class="spread"><span>Platform fee <small>5%</small></span><b id="feeShare"></b></span>
+  <span class="spread carry"><span>Credits left at limit</span><b id="leftShare"></b></span>
+ </output>
+ <p id="amountError" role="alert" hidden></p>
+ <p class="fineprint" id="calculationNote">Use your own amounts or a sample price. There’s no AIKRA exchange rate yet. This calculator moves no funds.</p>
+</div>
+</section>
+<section class="section grid" id="token">
+ <div><div class="kicker">Solana &nbsp; / &nbsp; Mainnet issued</div><h2>The <em>AIKRA</em> token</h2>
+ <p>AIKRA was issued on Solana Mainnet on 20 December 2026. There is no active sale or AI payment route on this website. Do not send funds.</p>
+ <a href="#disclosures" class="btn ghost">Token disclosures</a></div>
+ <div class="box walletBox"><img src="./brand/token.svg" width="50" alt="AIKRA token"><h3>Solana mint address</h3><p>AIKRA · Original SPL Token Program · 9 decimals</p><p class="mintAddress" id="mintAddress">6Cjc9Kz7DSc3sBqAnPVw6dfizLpWfzszL2bo1pRvL5v8</p><div class="publicActions"><button type="button" class="btn small ghost" id="copyMint">Copy mint address</button><a class="btn small ghost" href="https://explorer.solana.com/address/6Cjc9Kz7DSc3sBqAnPVw6dfizLpWfzszL2bo1pRvL5v8" target="_blank" rel="noopener noreferrer">View on Solana</a></div><p role="status" id="copyStatus"></p></div>
+</section>
+<section class="section" id="disclosures"><div class="kicker">Token details</div><h2>Initial allocation.</h2><div class="grid"><article class="box"><span class="kicker">20% founder</span><h3>200,000,000 AIKRA</h3><p>Founder allocation without a vesting contract.</p></article><article class="box"><span class="kicker">80% treasury</span><h3>800,000,000 AIKRA</h3><p>The separate treasury is outside public circulation and retains mint, freeze and metadata update authority.</p></article></div><p class="disclosureText">Initial supply: 1,000,000,000 AIKRA. Concentrated control, additional issuance and the absence of an established market create risks, including the possibility of total loss of value. No listing, redemption, return or future payment functionality is guaranteed. AIKRA is not currently offered for sale or accepted for AI services through this website.</p></section><section class="section grid" id="faq"><h2>Common <em>questions.</em></h2><div>
+<details><summary>What is AIKRA?</summary><p>A chat workspace for using multiple models in one conversation. Aikra is the assistant that hosts the conversation.</p></details>
+<details><summary>Do I need a wallet?</summary><p>The private local prototype needs no wallet. AIKRA is the proposed payment method for future cloud access.</p></details>
+<details><summary>What does a reply cost?</summary><p>Cloud prices are pending. The <a href="#credits">cost calculator</a> illustrates the proposed funding split without moving funds.</p></details>
+<details><summary>Can I use the models in the film?</summary><p>Quick and Focus run in a private local prototype. ChatGPT, Claude and Gemini access is planned and unavailable here. No provider partnerships are implied.</p></details>
+<details><summary>Where do my chats go?</summary><p>The private prototype stores messages locally. This public website has no chat, account or payment service.</p></details>
+<details><summary>Are there official social accounts?</summary><p>The AIKRA developer account is <a href="https://x.com/AikraDevs">@AikraDevs on X</a>.</p></details>
+</div></section>
+<section class="channels" id="updates" aria-labelledby="updatesTitle">
+<div><h2 id="updatesTitle">Follow the <em>build.</em></h2><p>Follow AIKRA development on the official X account.</p></div>
+<ul><li><a href="https://x.com/AikraDevs" target="_blank" rel="noopener noreferrer"><strong>X</strong><span>@AikraDevs</span></a></li></ul>
+</section>
+<footer class="spread"><a class="logo" href="./"><img width="28" src="./brand/mark.svg" alt="">AIKRA</a><a href="#disclosures">Token disclosures</a><a href="https://x.com/AikraDevs">X · @AikraDevs</a></footer>
+</div></main>
+<dialog id="film" aria-label="Crescendo concept film"><button class="close" aria-label="Close film">×</button><video controls playsinline width="1080" height="1350" preload="none" poster="./brand/poster.jpg" aria-label="AIKRA Crescendo film" src="./film.mp4"></video><div class="note">Concept film · Cloud models and payments are planned.</div></dialog>
+</body></html>
