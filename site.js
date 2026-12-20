@@ -82,12 +82,44 @@ dialog.onclose=()=>video.pause();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 $('.close').onclick=()=>dialog.close();
 
-const mintAddress = $('#mintAddress').textContent.trim();
-$('#copyMint').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(mintAddress);
-    $('#copyStatus').textContent = 'Mint address copied.';
-  } catch {
-    $('#copyStatus').textContent = 'Select the mint address to copy it.';
-  }
-});
+// Verify each separately issued mint against finalized Mainnet data.
+for (const card of document.querySelectorAll('.mintCard')) {
+  const mint = card.querySelector('[data-mint]').textContent.trim();
+  const decimals = Number(card.dataset.decimals);
+  const program = card.dataset.tokenProgram;
+  const copyStatus = card.querySelector('[data-copy-status]');
+  const tokenStatus = card.querySelector('[data-token-status]');
+  const refresh = card.querySelector('[data-refresh]');
+  card.querySelector('[data-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(mint);
+      copyStatus.textContent = 'Mint address copied.';
+    } catch { copyStatus.textContent = 'Select the mint address to copy it.'; }
+  });
+  refresh.addEventListener('click', async () => {
+    refresh.disabled = true;
+    tokenStatus.textContent = 'Checking finalized Mainnet data…';
+    try {
+      const response = await fetch('https://solana-rpc.publicnode.com', {
+        method:'POST', credentials:'omit', signal:AbortSignal.timeout(12000),
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({jsonrpc:'2.0',id:1,method:'getAccountInfo',params:[mint,{encoding:'jsonParsed',commitment:'finalized'}]})
+      });
+      if (!response.ok) throw new Error('RPC unavailable');
+      const {result} = await response.json();
+      const account = result?.value;
+      const parsed = account?.data?.parsed;
+      const info = parsed?.info;
+      if (account?.owner !== program || parsed?.type !== 'mint' || info?.decimals !== decimals || !info.isInitialized || !/^\d+$/.test(info.supply) || !Number.isSafeInteger(result.context.slot)) {
+        throw new Error('Unexpected mint account');
+      }
+      const raw = BigInt(info.supply), scale = 10n ** BigInt(decimals);
+      const whole = (raw / scale).toLocaleString('en-US');
+      const fraction = (raw % scale).toString().padStart(decimals,'0').replace(/0+$/,'');
+      card.querySelector('[data-supply]').textContent = whole + (fraction ? '.' + fraction : '') + ' AIKRA';
+      tokenStatus.textContent = 'Verified on Solana · Finalized slot ' + result.context.slot.toLocaleString('en-US');
+    } catch {
+      tokenStatus.textContent = 'Live check unavailable. Last displayed supply retained. View the mint on Solana for current data.';
+    } finally { refresh.disabled = false; }
+  });
+}

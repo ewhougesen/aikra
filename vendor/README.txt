@@ -1,0 +1,1 @@
+WebLLM runtime, @mlc-ai/web-llm version 0.2.89, from the official npm package. Apache-2.0 license in web-llm-license.txt. Model weights and WebGPU libraries are fetched lazily from the runtime's official model configuration.

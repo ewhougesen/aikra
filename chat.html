@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aikra · Chat</title><meta name="description" content="Chat with Aikra using Qwen 3 models on your own device.">
+<link rel="icon" href="./brand/favicon.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./chat.css"><script type="module" src="./chat.js"></script></head>
+<body class="chatPage">
+<header><div class="wrap bar"><a class="logo" href="./"><img src="./brand/mark.svg" alt="" width="34">AIKRA</a><a href="./#token" class="tokenLink"><img src="./brand/token.svg" alt="" width="22">AIKRA token</a></div></header>
+<main class="chatShell">
+  <aside class="chatSidebar">
+    <a class="backLink" href="./">← Home</a>
+    <div><p class="kicker">Aikra</p><h1>Your <em>AI chat.</em></h1><p>Choose your model and continue the same conversation.</p></div>
+    <div class="modelControl"><label for="model">Model</label><select id="model"><option value="quick">Quick · Qwen 3 0.6B</option><option value="focus">Focus · Qwen 3 1.7B</option></select><p id="modelInfo">Quick uses less memory and is suited to short answers.</p></div>
+    <details class="chatPrivacy"><summary>On-device chat · first-use download</summary><p>Messages stay in this tab. The first message downloads model files from Hugging Face and the WebGPU runtime. A compatible WebGPU browser is required.</p></details>
+    <button id="clearChat" type="button" class="btn ghost small">New conversation</button>
+  </aside>
+  <section class="chatPanel" aria-label="Aikra conversation">
+    <div class="chatTop"><div class="chatIdentity"><img src="./brand/token.svg" alt="" width="44" height="44"><div><h2>Aikra</h2><p id="engineStatus" role="status">Checking device…</p></div></div><div class="modelBadge" id="modelBadge">Quick</div></div>
+    <div class="progressArea" id="progressArea" hidden><progress id="loadProgress" max="100" value="0" aria-label="Model download progress"></progress><p id="progressText"></p></div>
+    <div class="conversation" id="conversation" role="log" aria-label="Messages"><div class="chatWelcome" id="welcome"><img src="./brand/mark.svg" alt="" width="54" height="54"><h2>How can I help?</h2><p>Ask a question, explore an idea or work through a problem.</p></div></div>
+    <p id="chatError" class="chatError" role="alert" hidden></p>
+    <form class="composer" id="composer"><label for="prompt" class="visuallyHidden">Message Aikra</label><textarea id="prompt" rows="3" maxlength="3000" placeholder="Message Aikra…" required></textarea><div class="composerFooter"><span id="usage" role="status">Free on-device chat</span><button type="button" id="stop" class="btn ghost small" hidden>Stop</button><button type="submit" id="send" class="btn small" disabled>Send <span aria-hidden="true">↑</span></button></div></form>
+    <p class="chatFinePrint">AI responses can be inaccurate. Cloud providers and token payments are currently unavailable.</p>
+  </section>
+</main></body></html>
